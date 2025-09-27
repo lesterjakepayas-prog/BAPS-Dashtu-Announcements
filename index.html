@@ -1,0 +1,188 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Classroom Announcements</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f9ff;
+      color: #333;
+    }
+
+    header {
+      background: #b89edc;
+      color: white;
+      padding: 1rem 2rem;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    main {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .announcement {
+      background: white;
+      border-left: 5px solid #b89edc;
+      border-radius: 8px;
+      padding: 1rem 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      transition: transform 0.2s;
+    }
+
+    .announcement:hover {
+      transform: scale(1.01);
+    }
+
+    .title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #5c3d91;
+    }
+
+    .date {
+      font-size: 0.9rem;
+      color: #777;
+      margin-bottom: 0.5rem;
+    }
+
+    .content {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    /* Admin Panel */
+    #adminPanel {
+      display: none;
+      margin: 2rem auto;
+      max-width: 800px;
+      padding: 1rem;
+      background: #f3edfc;
+      border: 1px solid #d6c8f2;
+      border-radius: 8px;
+    }
+
+    #adminPanel input, #adminPanel textarea, #adminPanel button {
+      display: block;
+      width: 100%;
+      margin: 0.5rem 0;
+      padding: 0.7rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    #loginBox {
+      text-align: center;
+      margin: 2rem;
+    }
+
+    #loginBox input {
+      padding: 0.5rem;
+      margin: 0.5rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    #loginBox button {
+      padding: 0.5rem 1.2rem;
+      background: #b89edc;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    #loginBox button:hover {
+      background: #9b7fc9;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  📢 Classroom Announcements
+</header>
+
+<main id="announcements">
+  <!-- Announcements will appear here -->
+</main>
+
+<div id="loginBox">
+  <input type="password" id="adminPass" placeholder="Enter admin password">
+  <button onclick="login()">Login as Admin</button>
+</div>
+
+<div id="adminPanel">
+  <h2>Add New Announcement</h2>
+  <input type="text" id="newTitle" placeholder="Title">
+  <textarea id="newContent" placeholder="Announcement details"></textarea>
+  <button onclick="addAnnouncement()">Post Announcement</button>
+</div>
+
+<script>
+  const password = "admin123"; // Change this password
+  let announcements = [
+    {
+      title: "Welcome!",
+      date: new Date().toLocaleDateString(),
+      content: "This is the new classroom announcements website."
+    }
+  ];
+
+  function renderAnnouncements() {
+    const container = document.getElementById("announcements");
+    container.innerHTML = "";
+    announcements.slice().reverse().forEach(a => {
+      container.innerHTML += `
+        <div class="announcement">
+          <div class="title">${a.title}</div>
+          <div class="date">${a.date}</div>
+          <div class="content">${a.content}</div>
+        </div>
+      `;
+    });
+  }
+
+  function login() {
+    const inputPass = document.getElementById("adminPass").value;
+    if (inputPass === password) {
+      document.getElementById("adminPanel").style.display = "block";
+      document.getElementById("loginBox").style.display = "none";
+    } else {
+      alert("Wrong password!");
+    }
+  }
+
+  function addAnnouncement() {
+    const title = document.getElementById("newTitle").value;
+    const content = document.getElementById("newContent").value;
+    if (title && content) {
+      announcements.push({
+        title,
+        date: new Date().toLocaleDateString(),
+        content
+      });
+      document.getElementById("newTitle").value = "";
+      document.getElementById("newContent").value = "";
+      renderAnnouncements();
+    } else {
+      alert("Please fill in both title and content.");
+    }
+  }
+
+  renderAnnouncements();
+</script>
+
+</body>
+</html>
+```
